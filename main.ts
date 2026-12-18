@@ -6,11 +6,11 @@
 // two letters + two digits + alphanumerics, rearranged mod-97 == 1.
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 
-const scratch = new Uint8Array(64);
-const letter = (c) => c >= 65 && c <= 90;
-const digit = (c) => c >= 48 && c <= 57;
+const scratch = new Uint8Array(64); // reused per line, no allocation
+const letter = (c: number) => c >= 65 && c <= 90;
+const digit = (c: number) => c >= 48 && c <= 57;
 
-function judge(buf, start, end, out) {
+function judge(buf: Buffer, start: number, end: number, out: string[]) {
   let n = 0;
   for (let i = start; i < end; i++) {
     let c = buf[i];
@@ -40,8 +40,8 @@ function judge(buf, start, end, out) {
   out.push(cc + (ok ? " VALID" : " INVALID"));
 }
 
-function run(buf) {
-  const out = [];
+function run(buf: Buffer): string {
+  const out: string[] = [];
   let start = 0;
   for (let i = 0; i <= buf.length; i++) {
     if (i === buf.length || buf[i] === 10) {
@@ -62,7 +62,7 @@ if (existsSync("/input")) {
     }
   }
 } else {
-  const chunks = [];
-  process.stdin.on("data", (d) => chunks.push(d));
+  const chunks: Buffer[] = [];
+  process.stdin.on("data", (d: Buffer) => chunks.push(d));
   process.stdin.on("end", () => process.stdout.write(run(Buffer.concat(chunks))));
 }
