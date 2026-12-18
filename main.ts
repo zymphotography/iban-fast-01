@@ -1,4 +1,4 @@
-// Bulk IBAN checksum validator, Node standard library only.
+// Bulk IBAN checksum validator (entrypoint main.ts), Node stdlib only.
 // Input: /input/<id>.in, one candidate per line (stdin if no /input).
 // Output: /output/<id>.out, "<CC> VALID" or "<CC> INVALID" per line;
 // XX when the first two non-space bytes are not ASCII letters.
